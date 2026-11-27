@@ -6,7 +6,7 @@ A modern, high-performance portfolio website built with Next.js, React, and Tail
 
 - **Next.js App Router**: Optimized for performance and SEO.
 - **Responsive Design**: Tailored experiences across desktop, tablet, and mobile devices.
-- **3D Visualizations**: Interactive elements powered by Three.js and React Three Fiber, including custom blockchain visualizations.
+- **3D Visualizations**: Interactive elements powered by Three.js and React Three Fiber, including a 3D laptop showcase for project demos.
 - **Fluid Animations**: Smooth page transitions, custom cursor, noise overlays, and micro-interactions using Framer Motion.
 - **Tailwind CSS**: Utility-first styling for rapid UI development and visually stunning custom themes.
 

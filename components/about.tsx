@@ -53,15 +53,15 @@ export function About() {
   const sectionOpacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0.6])
   const sectionY = useTransform(scrollYProgress, [0, 0.2], [80, 0])
   const paragraphs = [
-    "I don't just write code, I architect systems that move capital, secure assets, and handle heavy workloads without breaking a sweat. My work sits at the intersection of deep engineering, AI, and financial infrastructure.",
-    "I started as a backend engineer working on production fintech systems where reliability mattered. I pivoted into blockchain environments managing high TVL DeFi protocols, building Layer 2 bridges, and delivering resilient execution layers.",
-    "Today, my focus extends into AI powered backends integrating intelligent services, intent based execution frameworks, and deep system workflows that fundamentally change how users interact with protocols.",
-    "My superpower is seeing the whole system: from smart contract optimization to the backend infrastructure and edge. I optimize for correctness first, performance second, and developer experience always."
+    "I build AI products that hold up in production. My work covers technical design and architecture, implementation, deployment, and owning the system once real users depend on it.",
+    "I started as a full stack engineer building web applications, APIs and transactional workflows. From there I moved into AI engineering: multi-provider LLM integrations, retrieval systems, and multi-agent workflows.",
+    "At Qlu.ai I built hybrid BM25 and vector retrieval that pushed relevance from roughly 80% toward 95%+, and a multi-agent reasoning search that cut company research from weeks to minutes. Today at Pixpel I lead AI features and backend services, including Noah AI, a Claude-powered assistant built on function calling and structured outputs.",
+    "I care about the whole system, not just the model call: asynchronous workflows, data modeling, observability, security, and the cloud infrastructure underneath. Correctness first, then reliability, then speed."
   ]
   const tags = [
-    'Systems Architecture', 'Backend Engineering', 'Fintech Systems', 'LangChain', 'DeFi Protocols', 
-    'Smart Contracts', 'Distributed Systems', 'Zero-Knowledge Proofs', 'API Design', 'DevOps', 
-    'AI & Machine Learning', 'Web3 Infrastructure', 'Large Language Models'
+    'AI Agents', 'LLM Integration', 'RAG & Hybrid Search', 'LangGraph', 'Structured Outputs',
+    'Function Calling', 'System Architecture', 'Backend Engineering', 'Distributed Systems',
+    'Event-Driven Architecture', 'Multi-Tenant Platforms', 'Cloud Infrastructure', 'Production Reliability'
   ]
 
   return (
@@ -166,8 +166,8 @@ export function About() {
               fontSize: 'clamp(2.6rem, 6vw, 4.2rem)' 
             }}
           >
-            Engineering Scalable Systems <br/>
-            Across Backend, AI, FinTech &amp; Blockchain
+            Building AI Platforms <br/>
+            That Run in Production
           </motion.h2>
 
           <div className="max-w-3xl">

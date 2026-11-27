@@ -19,7 +19,7 @@ export function Footer() {
       `}</style>
 
       <footer className="footer-root">
-        <span className="footer-copy">© {new Date().getFullYear()} Syed Rauhan Ali · Senior Full Stack Engineer</span>
+        <span className="footer-copy">© {new Date().getFullYear()} Syed Rauhan Ali · Senior AI Engineer</span>
         <div className="footer-status">
           <div className="avail-dot" />
           AVAILABLE FOR NEW PROJECTS

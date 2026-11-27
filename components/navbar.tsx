@@ -13,10 +13,10 @@ export function Navbar() {
   }, [])
 
   const navItems = [
-    { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
+    { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
-    // { label: 'Experience', href: '#experience' },
     { label: 'Contact', href: '#contact' },
   ]
 
@@ -53,12 +53,12 @@ export function Navbar() {
         .nav-cta {
           font-family: 'Space Mono', monospace; font-size: 0.72rem;
           color: #020408; background: #63c5ff; border: none; padding: 10px 20px;
-          letter-spacing: 1px; text-decoration: none; transition: all 0.2s; cursor: none; white-space: nowrap;
+          letter-spacing: 1px; text-decoration: none; transition: all 0.2s; cursor: pointer; white-space: nowrap;
         }
         .nav-cta:hover { background: #00ffa3; box-shadow: 0 0 40px rgba(0,255,163,0.2); }
         .nav-hamburger {
           display: none; flex-direction: column; gap: 5px;
-          background: none; border: none; cursor: none; padding: 4px;
+          background: none; border: none; cursor: pointer; padding: 4px;
         }
         .nav-hamburger span { width: 22px; height: 1.5px; background: #63c5ff; display: block; transition: all 0.2s; }
         .mobile-menu {

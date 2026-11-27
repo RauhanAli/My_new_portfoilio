@@ -200,11 +200,12 @@ export function Contact() {
 
         @media (max-width: 1024px) {
           .contact-section { padding: 100px 40px; }
-          .contact-grid { grid-template-columns: 1fr; gap: 80px; }
+          .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
         }
 
         @media (max-width: 480px) {
           .contact-section { padding: 80px 24px; }
+          .contact-heading { font-size: 2.5rem; letter-spacing: -1px; }
           .contact-link { font-size: 0.75rem; padding: 14px 16px; }
         }
       `}</style>
@@ -219,7 +220,7 @@ export function Contact() {
               Let&#39;s build something <br/><span style={{ color: '#00ffa3' }}>impactful.</span>
             </h2>
             <p className="contact-desc">
-              Whether you&#39;re building a DeFi protocol, scaling a platform, or solving a problem nobody else can crack. I want to hear about it. I take on select freelance engagements and am open to lead roles.
+              Whether you&#39;re shipping an AI product, putting LLMs into real workflows, or scaling the platform behind them, I want to hear about it. I take on select freelance engagements and am open to senior and lead AI engineering roles.
             </p>
             
             <div className="contact-links">
@@ -264,7 +265,7 @@ export function Contact() {
             
             <div className="form-group">
               <label className="contact-label">03 // PROJECT TYPE</label>
-              <input name="projectType" value={form.projectType} onChange={handle} required placeholder="DeFi Protocol / Web3 App / Audit" className="contact-input" />
+              <input name="projectType" value={form.projectType} onChange={handle} required placeholder="AI Platform / LLM Integration / Agents" className="contact-input" />
             </div>
             
             <div className="form-group">

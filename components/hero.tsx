@@ -322,14 +322,13 @@ export function Hero() {
         >
           {/* Title */}
           <motion.h1 variants={itemVariants} className="hero-title">
-            Fullstack<br/>
+            Senior AI<br/>
             <span className="accent">Engineer</span><br/>
-            
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p variants={subheadingVariants} className="hero-sub" style={{ borderLeft: 'none', paddingLeft: 0, margin: '0 auto 56px', maxWidth: '720px' }}>
-            Senior Full Stack & Blockchain Engineer with <strong>4+ years</strong> building and scaling production grade systems across <strong>distributed systems, blockchain, and AI infrastructure</strong>, focused on performance, reliability, and scale.
+            <strong>5+ years</strong> building production software, from <strong>AI platforms, LLM integrations and agentic workflows</strong> to the backend systems, cloud infrastructure and operations behind them. I take products from architecture through deployment and own them in production.
           </motion.p>
 
           {/* CTAs */}

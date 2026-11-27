@@ -1,429 +1,1071 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
-import { motion, useScroll, useTransform, useInView } from 'framer-motion'
-import { RealisticMacBook } from './ui/laptop'
-const projectsData = [
+import type { CSSProperties } from 'react'
+import { motion, MotionConfig } from 'framer-motion'
+import { ArrowUpRight, Github, Lock } from 'lucide-react'
+import { ProjectVideo } from './project-video'
+import { showcaseProjects, type ShowcaseProject } from '@/lib/projects'
+
+type ProjectLink = { label: string; href: string; target?: string; rel?: string }
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' }
+
+const moreWork: { title: string; type: string; desc: string; links: ProjectLink[] }[] = [
   {
-    num: '01',
-    featured: true,
-    type: 'WEB3 / AI AGGREGATOR',
-    title: 'Ponder — Intelligent Web3 Opportunity Engine',
-    desc: 'AI-powered intent-based aggregator that finds the best exchanges, bridges, restaking yields, lending rates, and more across EVM and non-EVM chains using machine learning.',
-    problem: 'Liquidity is extremely fragmented across 20+ chains and hundreds of protocols. Users waste time and money comparing options manually.',
-    result: 'Seamless comparison + execution • Powered by Llama3 + Mistral • Live on multiple chains • Beta app launched',
-    stack: ['Next.js', 'TypeScript', 'AI/ML', 'Account Abstraction', 'Intent Framework', 'RUST', 'Solidity'],
-    links: [
-      { label: '↗ LIVE APP', href: 'https://ponder.one', target: '_blank', rel: 'noopener noreferrer' },
-      { label: '▤ WHITEPAPER', href: 'https://docsend.com/view/c24hgpffu5pkp8m3', target: '_blank', rel: 'noopener noreferrer' }
-    ],
-    videoSrc: '/video/ponder.mp4',
+    title: 'ForgeAI',
+    type: 'AGENTIC SOFTWARE ENGINEERING',
+    desc: 'Multi-agent platform that turns natural-language requirements into application implementations through LangGraph orchestration, tool-driven agents and async Celery execution.',
+    links: [{ label: '↗ SOURCE', href: 'https://github.com/RauhanAli/ForgeAI', ...ext }],
   },
   {
-    num: '02',
-    type: 'FULL STACK / WEB3 / DEFI',
-    title: 'EmplifAI',
-    desc: 'DeFi liquidity management and yield optimization platform built for Shariah-compliant investing. Enables users to deploy crypto assets into automated strategies that generate returns through fee-based mechanisms and profit-sharing models.',
-    problem: 'Lack of transparent, Shariah-aligned DeFi products with automated yield strategies and user-friendly access.',
-    result: 'Built scalable backend services for strategy execution, vault management, and real-time portfolio tracking across multiple DeFi protocols.',
-    stack: ['Node.js', 'PostgreSQL', 'Redis', 'Next.js', 'Web3.js', 'Smart Contracts', 'Docker'],
+    title: 'Ponder',
+    type: 'AI ROUTING / DECISION SUPPORT',
+    desc: 'AI services behind a cross-chain intent aggregator, integrating Llama 3 and Mistral for contextual routing, yield optimization and decision support.',
     links: [
-      { label: '↗ LIVE APP', href: 'https://emplifai.mrhb.network/', target: '_blank', rel: 'noopener noreferrer' },
-      { label: '⌥ DOCS', href: 'https://docs-emplifai.mrhb.network/', target: '_blank', rel: 'noopener noreferrer' }
+      { label: '↗ LIVE APP', href: 'https://ponder.one', ...ext },
+      { label: '▤ WHITEPAPER', href: 'https://docsend.com/view/c24hgpffu5pkp8m3', ...ext },
     ],
-    videoSrc: '/video/emplifai_1.mp4',
   },
   {
-    num: '03',
-    type: 'WEB3 / STAKING INFRASTRUCTURE',
-    title: 'Ethical Node — Staking & Validator Platform',
-    desc: 'Web3 staking interface and validator aggregation platform focused on PoS networks with an emphasis on ethical and compliance-aware investing principles.',
-    problem: 'Fragmented staking ecosystem with limited transparency and lack of user-friendly access to validator performance.',
-    result: 'Built modular UI for staking discovery, validator comparison, and user onboarding flows.',
-    stack: ['Next.js', 'TypeScript', 'Web3 Integration', 'REST APIs', 'UI/UX Systems'],
-    links: [
-      { label: '↗ LIVE SITE', href: 'https://ethicalnode.com/', target: '_blank', rel: 'noopener noreferrer' },
-    ],
-    videoSrc: '/video/ethicalnode_1.mp4',
-  },
-  {
-    num: '04',
-    type: 'AI / WEB3 / SECURITY',
     title: 'AI Smart Contract Auditor',
-    desc: 'AI assisted auditing platform for Solidity smart contracts that combines LLM-based analysis with static security checks.',
-    problem: 'Smart contract audits are expensive and time intensive for most developers.',
-    result: 'Developed an automated audit pipeline with structured security reports and optimization insights.',
-    stack: ['Node.js', 'TypeScript', 'OpenAI API', 'Solidity', 'Slither', 'Next.js'],
-    links: [
-      { label: '↗ DEMO', href: 'https://contract-audit-agent-five.vercel.app/', target: '_blank', rel: 'noopener noreferrer' },
-    ],
-    videoSrc: 'video/smartAudit.mp4',
+    type: 'LLM CODE ANALYSIS',
+    desc: 'LLM-assisted auditing tool combining model-based analysis with static security checks to produce structured security reports.',
+    links: [{ label: '↗ DEMO', href: 'https://contract-audit-agent-five.vercel.app/', ...ext }],
   },
   {
-    num: '05',
-    type: 'WEB3 / GAMEFI / INFRASTRUCTURE',
-    title: 'Pixpel — Web3 Gaming & Digital Commerce Ecosystem',
-    desc: 'Web3 gaming ecosystem and infrastructure platform enabling NFT based game economies and digital asset marketplaces.',
-    problem: 'Fragmented infrastructure for Web3 game distribution and NFT asset management.',
-    result: 'Built frontend modules for marketplace flows, merchant dashboards, and payment systems.',
-    stack: ['Next.js', 'TypeScript', 'Web3 Integration', 'Smart Contracts', 'RUST'],
-    links: [
-      { label: '↗ LIVE APP', href: 'https://home.pixpel.io/', target: '_blank', rel: 'noopener noreferrer' },
-      { label: '↗ DOCS', href: 'https://docs.pixpel.io/', target: '_blank', rel: 'noopener noreferrer' }
-    ],
-    videoSrc: '/video/pixpel.mp4',
+    title: 'AI Documentation Assistant',
+    type: 'RAG',
+    desc: 'RAG assistant combining documentation retrieval, semantic search and contextual LLM answers, tuned for retrieval relevance and answer quality.',
+    links: [],
   },
   {
-    num: '06',
-    type: 'WEB3 / AI / DEPIN INFRASTRUCTURE',
-    title: 'DecentrAI — Decentralized AI Compute Network',
-    desc: 'Decentralized AI compute infrastructure protocol enabling distributed execution of machine learning workloads.',
-    problem: 'Centralized AI infrastructure limits scalability and creates dependency on few providers.',
-    result: 'Designed system architecture for distributed AI job execution and node participation.',
-    stack: ['TypeScript', 'Node.js', 'Distributed Systems', 'Web3', 'Machine Learning'],
-    links: [
-      { label: '↗ LIVE PLATFORM', href: 'https://fe.decentr.ai/', target: '_blank', rel: 'noopener noreferrer' },
-      { label: '⌥ DOCS', href: 'https://white-paper.decentr.ai/', target: '_blank', rel: 'noopener noreferrer' }
-    ],
-    videoSrc: '/video/decentrai_1.mp4',
+    title: 'DecentrAI',
+    type: 'DISTRIBUTED AI COMPUTE',
+    desc: 'Distributed AI compute network: task scheduling, validation, distributed execution and result aggregation.',
+    links: [{ label: '↗ SITE', href: 'https://fe.decentr.ai/', ...ext }],
   },
   {
-    num: '07',
-    type: 'WEB3 / PAYMENTS / FINTECH',
-    title: 'MawaridCard POS — Web3 Payment Acceptance',
-    desc: 'Blockchain enabled POS payment system integrated with traditional and Web3 payment rails.',
-    problem: 'Merchants lacked unified payment systems bridging traditional and Web3 rails.',
-    result: 'Delivered integration layer for POS terminals with secure transaction flow.',
-    stack: ['Next.js', 'TypeScript', 'Payment APIs', 'POS Integration'],
-    links: [
-      { label: '↗ DEMO', href: 'https://mawaridcard.pixpel.io/', target: '_blank', rel: 'noopener noreferrer' },
-    ],
-    videoSrc: '/video/mawarid.mp4',
-  }
+    title: 'EmplifAI',
+    type: 'FINTECH BACKEND',
+    desc: 'Backend services for strategy execution, vault management and real-time portfolio tracking.',
+    links: [{ label: '↗ SITE', href: 'https://emplifai.mrhb.network/', ...ext }],
+  },
+  {
+    title: 'MawaridCard POS',
+    type: 'PAYMENTS',
+    desc: 'Integration layer connecting POS terminals with traditional and digital payment rails.',
+    links: [{ label: '↗ DEMO', href: 'https://mawaridcard.pixpel.io/', ...ext }],
+  },
+  {
+    title: 'Pixpel Platform',
+    type: 'MARKETPLACE',
+    desc: 'Marketplace flows, merchant dashboards and payment modules for a digital commerce platform.',
+    links: [{ label: '↗ SITE', href: 'https://home.pixpel.io/', ...ext }],
+  },
+  {
+    title: 'Ethical Node',
+    type: 'STAKING UI',
+    desc: 'Modular UI for staking discovery, validator comparison and user onboarding.',
+    links: [{ label: '↗ SITE', href: 'https://ethicalnode.com/', ...ext }],
+  },
 ]
 
-function ProjectVideo({ videoSrc }: { videoSrc?: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
+const hostOf = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video || !videoSrc) return
+const reveal = {
+  initial: { opacity: 0, y: 36 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+}
 
-    video.load()
-    const playPromise = video.play()
-    if (playPromise !== undefined) {
-      playPromise.catch((e) => console.warn('Autoplay prevented:', e))
-    }
-
-    return () => video.pause()
-  }, [videoSrc])
-
-  if (!videoSrc) {
-    return <div className="media-placeholder">Video Coming Soon</div>
-  }
-
+function CaseLinks({ project }: { project: ShowcaseProject }) {
   return (
-<RealisticMacBook videoSrc={videoSrc} />
+    <div className="case-links">
+      <a href={project.live.href} target="_blank" rel="noopener noreferrer" className="case-btn case-btn--primary">
+        {project.live.label}
+        <ArrowUpRight size={15} strokeWidth={2} />
+      </a>
+      {project.repo ? (
+        <a href={project.repo.href} target="_blank" rel="noopener noreferrer" className="case-btn">
+          <Github size={15} strokeWidth={1.75} />
+          {project.repo.label}
+        </a>
+      ) : project.repoNote ? (
+        <span className="case-note">
+          <Lock size={12} strokeWidth={2} />
+          {project.repoNote}
+        </span>
+      ) : null}
+    </div>
   )
 }
 
-function ProjectScene({ project }: { project: typeof projectsData[0] }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  })
+function Capabilities({ items }: { items: string[] }) {
+  return (
+    <div className="case-block">
+      <div className="case-label">Key capabilities</div>
+      <ul className="case-caps">
+        {items.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
-  const yContent = useTransform(scrollYProgress, [0, 1], ["18%", "-18%"])
-  const yMedia = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"])
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.3, 1, 1, 0.3])
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1, 0.94])
+function Stack({ items }: { items: string[] }) {
+  return (
+    <div className="case-block">
+      <div className="case-label">Stack</div>
+      <ul className="case-stack">
+        {items.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Signals({ items }: { items: ShowcaseProject['signals'] }) {
+  return (
+    <dl className="case-signals">
+      {items.map((s) => (
+        <div key={s.label} className="case-signal">
+          <dt>{s.value}</dt>
+          <dd>{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function CaseIndex({ project, index }: { project: ShowcaseProject; index: number }) {
+  return (
+    <div className="case-index">
+      <span className="case-num">{String(index + 1).padStart(2, '0')}</span>
+      <span className="case-rule" />
+      <span className="case-cat">{project.category}</span>
+      {project.award && <span className="case-award">{project.award}</span>}
+    </div>
+  )
+}
+
+function CaseStudy({ project, index }: { project: ShowcaseProject; index: number }) {
+  const media = (
+    <ProjectVideo
+      video={project.video}
+      title={project.name}
+      urlLabel={hostOf(project.live.href)}
+      accent={project.accent}
+    />
+  )
+
+  if (project.layout === 'wide') {
+    return (
+      <motion.article
+        id={`project-${project.id}`}
+        className="case case--wide"
+        style={{ '--accent': project.accent } as CSSProperties}
+        {...reveal}
+      >
+        <CaseIndex project={project} index={index} />
+        <div className="case-wide-head">
+          <h3 className="case-title">{project.name}</h3>
+          <p className="case-tagline">{project.tagline}</p>
+        </div>
+        <div className="case-media">{media}</div>
+        <div className="case-wide-body">
+          <div className="case-col">
+            <p className="case-desc">{project.description}</p>
+            <Signals items={project.signals} />
+            <CaseLinks project={project} />
+          </div>
+          <div className="case-col">
+            <Capabilities items={project.capabilities} />
+          </div>
+          <div className="case-col">
+            <Stack items={project.stack} />
+          </div>
+        </div>
+      </motion.article>
+    )
+  }
 
   return (
-    <motion.div
-      ref={containerRef}
-      className={`project-scene ${project.featured ? 'featured-scene' : ''}`}
-      style={{ opacity, scale }}
+    <motion.article
+      id={`project-${project.id}`}
+      className={`case case--split ${project.mediaRight ? 'case--media-right' : ''}`}
+      style={{ '--accent': project.accent } as CSSProperties}
+      {...reveal}
     >
-      <div className="scene-inner">
-        {/* Left Content */}
-        <motion.div className="scene-content" style={{ y: yContent }}>
-          <div className="project-meta">
-            <span className="project-num">{project.num}</span>
-            <span className="project-type">{project.type}</span>
-          </div>
-
-          <h3 className="project-title">{project.title}</h3>
-          <p className="project-desc">{project.desc}</p>
-
-          {project.problem && (
-            <div className="project-problem">
-              <strong>THE PROBLEM:</strong> {project.problem}
-            </div>
-          )}
-
-          {project.result && (
-            <div className="project-result">
-              <div className="glow-line" />
-              {project.result}
-            </div>
-          )}
-
-          <div className="project-stack">
-            {project.stack.map((s) => (
-              <span key={s} className="stack-tag">{s}</span>
-            ))}
-          </div>
-
-          <div className="project-links">
-            {project.links.map((l) => (
-              <motion.a
-                key={l.label}
-                href={l.href}
-                target={l.target}
-                rel={l.rel}
-                className="project-link"
-                whileHover={{ scale: 1.05, color: '#00ffa3' }}
-                whileTap={{ scale: 0.96 }}
-              >
-                {l.label}
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Right Media */}
-        <motion.div className="scene-media-wrapper" style={{ y: yMedia }}>
-          <ProjectVideo videoSrc={project.videoSrc} />
-        </motion.div>
+      <CaseIndex project={project} index={index} />
+      <div className="case-split-grid">
+        <div className="case-media case-media--sticky">{media}</div>
+        <div className="case-text">
+          <h3 className="case-title">{project.name}</h3>
+          <p className="case-tagline">{project.tagline}</p>
+          <p className="case-desc">{project.description}</p>
+          <Capabilities items={project.capabilities} />
+          <Signals items={project.signals} />
+          <Stack items={project.stack} />
+          <CaseLinks project={project} />
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
 export function Projects() {
   return (
-    <>
-     <style jsx global>{`
-  .projects-section {
-    background: #020408;
-    padding: 100px 0 160px;
-    position: relative;
-  }
+    <MotionConfig reducedMotion="user">
+      <style jsx global>{`
+        .projects-section {
+          background: #020408;
+          padding: 120px 0 160px;
+          position: relative;
+        }
+        .projects-header,
+        .projects-wrapper,
+        .more-work {
+          max-width: 1320px;
+          margin-left: auto;
+          margin-right: auto;
+          padding-left: 60px;
+          padding-right: 60px;
+        }
+        .projects-header {
+          margin-bottom: 110px;
+        }
+        .projects-title {
+          font-family: 'Syne', sans-serif;
+          font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+          font-weight: 800;
+          line-height: 1.05;
+          letter-spacing: -1.5px;
+          color: #fff;
+        }
+        .projects-intro {
+          color: rgba(232, 244, 255, 0.55);
+          max-width: 620px;
+          font-size: 1.1rem;
+          line-height: 1.7;
+          margin-top: 24px;
+        }
+        .projects-toc {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px 28px;
+          margin-top: 44px;
+          padding-top: 22px;
+          border-top: 1px solid rgba(255, 255, 255, 0.07);
+          list-style: none;
+        }
+        .projects-toc a {
+          display: inline-flex;
+          align-items: baseline;
+          gap: 10px;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.74rem;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          color: rgba(232, 244, 255, 0.5);
+          text-decoration: none;
+          transition: color 0.2s;
+        }
+        .projects-toc a span {
+          color: rgba(232, 244, 255, 0.25);
+          font-size: 0.66rem;
+        }
+        .projects-toc a:hover,
+        .projects-toc a:focus-visible {
+          color: #fff;
+        }
 
-  .projects-header {
-    padding: 0 60px;
-    margin-bottom: 100px;
-  }
+        .projects-wrapper {
+          display: flex;
+          flex-direction: column;
+          gap: 170px;
+        }
 
-  .projects-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 140px;
-    padding: 0 60px;
-  }
+        /* ---------- Case study ---------- */
+        .case {
+          position: relative;
+          scroll-margin-top: 100px;
+        }
+        .case-index {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          margin-bottom: 36px;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.7rem;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+        }
+        .case-num {
+          color: var(--accent);
+        }
+        .case-rule {
+          width: 48px;
+          height: 1px;
+          background: rgba(255, 255, 255, 0.18);
+        }
+        .case-cat {
+          color: rgba(232, 244, 255, 0.5);
+        }
+        .case-award {
+          margin-left: auto;
+          color: rgba(232, 244, 255, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          padding: 5px 10px;
+          border-radius: 4px;
+          letter-spacing: 1px;
+          font-size: 0.64rem;
+          white-space: nowrap;
+        }
+        .case-award::before {
+          content: '◆';
+          color: var(--accent);
+          margin-right: 8px;
+        }
+        .case-title {
+          font-family: 'Syne', sans-serif;
+          font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+          font-weight: 800;
+          line-height: 1;
+          letter-spacing: -1.5px;
+          color: #fff;
+        }
+        .case-tagline {
+          font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+          line-height: 1.5;
+          color: rgba(232, 244, 255, 0.82);
+          font-weight: 400;
+        }
+        .case-desc {
+          color: rgba(232, 244, 255, 0.58);
+          font-size: 1rem;
+          line-height: 1.75;
+        }
+        .case-block {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .case-label {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.66rem;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: rgba(232, 244, 255, 0.35);
+        }
+        .case-caps {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .case-caps li {
+          position: relative;
+          padding-left: 22px;
+          color: rgba(232, 244, 255, 0.72);
+          font-size: 0.94rem;
+          line-height: 1.6;
+        }
+        .case-caps li::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0.8em;
+          width: 10px;
+          height: 1px;
+          background: var(--accent);
+        }
+        .case-stack {
+          list-style: none;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .case-stack li {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.7rem;
+          letter-spacing: 0.3px;
+          color: rgba(232, 244, 255, 0.62);
+          padding: 6px 10px;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.02);
+          border-radius: 4px;
+        }
+        .case-signals {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+          gap: 18px 28px;
+          padding: 20px 0 0;
+          border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .case-signal dt {
+          font-family: 'Syne', sans-serif;
+          font-weight: 700;
+          font-size: 1.35rem;
+          color: #fff;
+          letter-spacing: -0.3px;
+          line-height: 1.2;
+        }
+        .case-signal dd {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.64rem;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: rgba(232, 244, 255, 0.4);
+          line-height: 1.5;
+          margin-top: 6px;
+        }
+        .case-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px 14px;
+        }
+        .case-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          height: 42px;
+          padding: 0 18px;
+          border-radius: 8px;
+          font-size: 0.88rem;
+          font-weight: 500;
+          text-decoration: none;
+          color: rgba(232, 244, 255, 0.88);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          background: rgba(255, 255, 255, 0.02);
+          transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .case-btn:hover,
+        .case-btn:focus-visible {
+          border-color: rgba(255, 255, 255, 0.32);
+          background: rgba(255, 255, 255, 0.05);
+          color: #fff;
+        }
+        .case-btn--primary {
+          background: #e8f4ff;
+          color: #020408;
+          border-color: #e8f4ff;
+        }
+        .case-btn--primary:hover,
+        .case-btn--primary:focus-visible {
+          background: #fff;
+          border-color: #fff;
+          color: #020408;
+          transform: translateY(-1px);
+        }
+        .case-btn:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+        .case-note {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.68rem;
+          letter-spacing: 0.5px;
+          color: rgba(232, 244, 255, 0.4);
+        }
 
-  .project-scene {
-    min-height: 88vh;
-    display: flex;
-    align-items: center;
-    background: rgba(255,255,255,0.008);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 18px;
-    padding: 70px 65px;
-    overflow: hidden;
-    position: relative;
-  }
+        /* Media halo: one soft, low-opacity wash of the project accent */
+        .case-media {
+          position: relative;
+        }
+        .case-media::before {
+          content: '';
+          position: absolute;
+          inset: 8% 6% -6%;
+          background: radial-gradient(60% 60% at 50% 50%, var(--accent), transparent 70%);
+          opacity: 0.07;
+          filter: blur(40px);
+          z-index: 0;
+          pointer-events: none;
+        }
+        .case-media > * {
+          position: relative;
+          z-index: 1;
+        }
 
-  .scene-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 70px;
-    width: 100%;
-  }
+        /* Wide layout */
+        .case-wide-head {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          align-items: end;
+          gap: 24px 60px;
+          margin-bottom: 40px;
+        }
+        .case-wide-head .case-tagline {
+          max-width: 520px;
+          justify-self: end;
+        }
+        .case-wide-body {
+          display: grid;
+          grid-template-columns: 1.15fr 1.2fr 0.9fr;
+          gap: 48px 56px;
+          margin-top: 48px;
+        }
+        .case-col {
+          display: flex;
+          flex-direction: column;
+          gap: 28px;
+          min-width: 0;
+        }
 
-  .featured-scene .scene-inner {
-    grid-template-columns: 1.1fr 1fr;
-  }
+        /* Split layout */
+        .case-split-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+          gap: 64px;
+          align-items: start;
+        }
+        .case--media-right .case-split-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+        }
+        .case--media-right .case-media {
+          order: 2;
+        }
+        .case-media--sticky {
+          position: sticky;
+          top: 110px;
+        }
+        .case-text {
+          display: flex;
+          flex-direction: column;
+          gap: 26px;
+          min-width: 0;
+        }
+        .case-text .case-title {
+          margin-bottom: -8px;
+        }
 
-  .scene-content { 
-    z-index: 2; 
-  }
+        /* ---------- Video player ---------- */
+        .pv-frame {
+          position: relative;
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          border-radius: 12px;
+          overflow: hidden;
+          background: #0a0f16;
+          box-shadow: 0 50px 90px -50px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.5);
+        }
+        .pv-chrome {
+          height: 36px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0 14px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+          background: #0b1118;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.66rem;
+          letter-spacing: 0.5px;
+          color: rgba(232, 244, 255, 0.42);
+        }
+        .pv-chrome-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--pv-accent);
+          flex-shrink: 0;
+        }
+        .pv-chrome-url {
+          flex: 1;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .pv-chrome-meta {
+          flex-shrink: 0;
+          letter-spacing: 1.5px;
+        }
+        .pv-stage {
+          position: relative;
+          width: 100%;
+          background: #05080c;
+        }
+        .pv-video {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+        }
+        .pv-cover {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          border: 0;
+          padding: 0;
+          color: #fff;
+          background: linear-gradient(180deg, rgba(2, 4, 8, 0.05) 0%, rgba(2, 4, 8, 0.5) 100%);
+          transition: background 0.3s;
+          cursor: pointer;
+        }
+        .pv-cover:hover {
+          background: linear-gradient(180deg, rgba(2, 4, 8, 0.02) 0%, rgba(2, 4, 8, 0.35) 100%);
+        }
+        .pv-play-ring {
+          width: 76px;
+          height: 76px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          background: rgba(6, 9, 14, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          box-shadow: 0 0 0 7px color-mix(in srgb, var(--pv-accent) 20%, transparent), 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+        }
+        .pv-cover:hover .pv-play-ring,
+        .pv-cover:focus-visible .pv-play-ring {
+          transform: scale(1.07);
+          box-shadow: 0 0 0 10px color-mix(in srgb, var(--pv-accent) 26%, transparent), 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+        }
+        .pv-cover:focus-visible {
+          outline: 2px solid var(--pv-accent);
+          outline-offset: -4px;
+        }
+        .pv-play-icon {
+          width: 26px;
+          height: 26px;
+          margin-left: 3px;
+          fill: #fff;
+          color: #fff;
+        }
+        .pv-cover-label {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.68rem;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          padding: 6px 12px;
+          border-radius: 999px;
+          background: rgba(6, 9, 14, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          color: rgba(232, 244, 255, 0.85);
+        }
+        .pv-cover-time {
+          color: var(--pv-accent);
+          margin-left: 6px;
+        }
+        .pv-loading {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          pointer-events: none;
+        }
+        .pv-spin {
+          width: 30px;
+          height: 30px;
+          color: rgba(255, 255, 255, 0.85);
+          animation: pv-spin 0.9s linear infinite;
+        }
+        @keyframes pv-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        .pv-error {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          padding: 20px;
+          text-align: center;
+          font-size: 0.9rem;
+          color: rgba(232, 244, 255, 0.7);
+          background: rgba(5, 8, 12, 0.88);
+        }
+        .pv-controls {
+          position: absolute;
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 6px 10px;
+          border-radius: 10px;
+          background: rgba(6, 9, 14, 0.84);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          transition: opacity 0.25s, transform 0.25s;
+        }
+        .pv-frame.is-playing .pv-controls {
+          opacity: 0;
+          transform: translateY(6px);
+          pointer-events: none;
+        }
+        .pv-frame.is-playing:hover .pv-controls,
+        .pv-frame.is-playing:focus-within .pv-controls {
+          opacity: 1;
+          transform: none;
+          pointer-events: auto;
+        }
+        @media (hover: none) {
+          .pv-frame.is-playing .pv-controls {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+          }
+        }
+        .pv-btn {
+          width: 32px;
+          height: 32px;
+          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          border: 0;
+          border-radius: 7px;
+          background: transparent;
+          color: #fff;
+          cursor: pointer;
+          transition: background 0.2s;
+        }
+        .pv-btn:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+        .pv-btn:focus-visible {
+          outline: 2px solid var(--pv-accent);
+          outline-offset: 1px;
+        }
+        .pv-time {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.68rem;
+          color: rgba(232, 244, 255, 0.72);
+          min-width: 34px;
+          font-variant-numeric: tabular-nums;
+        }
+        .pv-track {
+          position: relative;
+          flex: 1;
+          min-width: 0;
+          height: 24px;
+          display: flex;
+          align-items: center;
+        }
+        .pv-track::before,
+        .pv-track::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          height: 3px;
+          border-radius: 2px;
+          pointer-events: none;
+        }
+        .pv-track::before {
+          right: 0;
+          background: rgba(255, 255, 255, 0.16);
+        }
+        .pv-track::after {
+          width: calc(var(--pv-progress) * 100%);
+          background: var(--pv-accent);
+        }
+        .pv-track input {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          height: 24px;
+          margin: 0;
+          background: transparent;
+          -webkit-appearance: none;
+          appearance: none;
+          cursor: pointer;
+        }
+        .pv-track input:focus {
+          outline: none;
+        }
+        .pv-track input::-webkit-slider-runnable-track {
+          height: 24px;
+          background: transparent;
+        }
+        .pv-track input::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          width: 12px;
+          height: 12px;
+          margin-top: 6px;
+          border-radius: 50%;
+          background: #fff;
+          box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+        }
+        .pv-track input::-moz-range-track {
+          background: transparent;
+        }
+        .pv-track input::-moz-range-thumb {
+          width: 12px;
+          height: 12px;
+          border: 0;
+          border-radius: 50%;
+          background: #fff;
+        }
+        .pv-track input:focus-visible::-webkit-slider-thumb {
+          box-shadow: 0 0 0 4px var(--pv-accent);
+        }
+        .pv-frame.is-fullscreen {
+          border: 0;
+          border-radius: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          background: #000;
+        }
+        .pv-frame.is-fullscreen .pv-chrome {
+          display: none;
+        }
+        .pv-frame.is-fullscreen .pv-stage {
+          flex: 1;
+          aspect-ratio: auto !important;
+        }
 
-  .scene-media-wrapper { 
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
+        /* ---------- More work ---------- */
+        .more-work {
+          padding-top: 170px;
+        }
+        .more-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-top: 32px;
+        }
+        .more-card {
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          border-radius: 10px;
+          padding: 28px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          transition: border-color 0.25s;
+        }
+        .more-card:hover {
+          border-color: rgba(255, 255, 255, 0.14);
+        }
+        .more-type {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.64rem;
+          letter-spacing: 2px;
+          color: rgba(232, 244, 255, 0.4);
+        }
+        .more-title {
+          font-family: 'Syne', sans-serif;
+          font-size: 1.3rem;
+          font-weight: 700;
+          color: #fff;
+          margin: 0;
+        }
+        .more-desc {
+          color: rgba(255, 255, 255, 0.5);
+          font-size: 0.9rem;
+          line-height: 1.65;
+          margin: 0;
+          flex: 1;
+        }
+        .more-links {
+          display: flex;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+        .project-link {
+          color: #63c5ff;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.78rem;
+          letter-spacing: 1px;
+          text-decoration: none;
+        }
+        .project-link:hover {
+          color: #fff;
+        }
 
-      
-/* PLACEHOLDER */
-.media-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255,255,255,0.3);
-  background: #111;
-}
-  /* Placeholder */
-  .media-placeholder {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255,255,255,0.3);
-    font-family: 'Space Mono', monospace;
-    font-size: 1rem;
-    background: #1a1a1a;
-    border: 1px dashed rgba(255,255,255,0.1);
-  }
-
-  /* Rest of your styling */
-  .project-meta { 
-    display: flex; 
-    align-items: center; 
-    gap: 16px; 
-    margin-bottom: 20px; 
-  }
-
-  .project-num { 
-    font-family: 'Space Mono', monospace; 
-    font-size: 0.78rem; 
-    color: rgba(255,255,255,0.35); 
-    letter-spacing: 2px; 
-  }
-
-  .project-type { 
-    font-family: 'Space Mono', monospace; 
-    font-size: 0.68rem; 
-    color: #00ffa3; 
-    letter-spacing: 2px; 
-    border: 1px solid rgba(0,255,163,0.3); 
-    padding: 4px 14px; 
-    border-radius: 30px; 
-    background: rgba(0,255,163,0.06); 
-  }
-
-  .project-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    color: white;
-    margin-bottom: 24px;
-  }
-
-  .project-desc {
-    color: rgba(255,255,255,0.65);
-    font-size: 1.08rem;
-    line-height: 1.75;
-    margin-bottom: 32px;
-    max-width: 680px;
-  }
-
-  .project-problem {
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.45);
-    margin-bottom: 28px;
-    line-height: 1.65;
-    border-left: 3px solid #ffb347;
-    padding-left: 20px;
-  }
-
-  .project-result {
-    background: rgba(0,255,163,0.06);
-    border: 1px solid rgba(0,255,163,0.2);
-    padding: 18px 22px;
-    margin-bottom: 32px;
-    color: #00ffa3;
-    font-size: 0.9rem;
-    border-radius: 6px;
-    position: relative;
-  }
-
-  .glow-line {
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: #00ffa3;
-    box-shadow: 0 0 12px #00ffa3;
-  }
-
-  .project-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 40px;
-  }
-
-  .stack-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.73rem;
-    padding: 6px 16px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.6);
-    border-radius: 30px;
-  }
-
-  .project-links {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-  }
-
-  .project-link {
-    color: #63c5ff;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.82rem;
-    letter-spacing: 1px;
-    text-decoration: none;
-  }
-
-  /* Responsive */
-  @media (max-width: 1024px) {
-    .featured-scene .scene-inner { 
-      grid-template-columns: 1fr; 
-    }
-    .projects-wrapper, .projects-header { 
-      padding: 0 40px; 
-    }
-  }
-
-  @media (max-width: 768px) {
-    .project-scene { 
-      padding: 40px 24px; 
-      min-height: auto; 
-    }
-    .projects-wrapper { 
-      gap: 100px; 
-    }
-    .macbook-frame {
-      max-width: 100%;
-    }
-  }
-`}</style>
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1100px) {
+          .case-wide-body {
+            grid-template-columns: 1fr 1fr;
+          }
+          .case-wide-body .case-col:first-child {
+            grid-column: 1 / -1;
+            max-width: 720px;
+          }
+        }
+        @media (max-width: 1024px) {
+          .projects-header,
+          .projects-wrapper,
+          .more-work {
+            padding-left: 40px;
+            padding-right: 40px;
+          }
+          .projects-wrapper {
+            gap: 130px;
+          }
+          .case-split-grid,
+          .case--media-right .case-split-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 40px;
+          }
+          .case--media-right .case-media {
+            order: 0;
+          }
+          .case-media--sticky {
+            position: relative;
+            top: auto;
+          }
+          .case-wide-head {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+          }
+          .case-wide-head .case-tagline {
+            justify-self: start;
+          }
+          .case-text {
+            max-width: 720px;
+          }
+          .more-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+        @media (max-width: 768px) {
+          .projects-section {
+            padding: 90px 0 120px;
+          }
+          .projects-header,
+          .projects-wrapper,
+          .more-work {
+            padding-left: 20px;
+            padding-right: 20px;
+          }
+          .projects-header {
+            margin-bottom: 80px;
+          }
+          .projects-wrapper {
+            gap: 110px;
+          }
+          .case-index {
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin-bottom: 26px;
+          }
+          .case-rule {
+            width: 28px;
+          }
+          .case-award {
+            margin-left: 0;
+            white-space: normal;
+          }
+          .case-wide-head {
+            margin-bottom: 28px;
+          }
+          .case-wide-body {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 36px;
+            margin-top: 36px;
+          }
+          .more-work {
+            padding-top: 120px;
+          }
+          .more-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 560px) {
+          .pv-frame {
+            border-radius: 10px;
+          }
+          .pv-chrome {
+            height: 32px;
+          }
+          .pv-play-ring {
+            width: 58px;
+            height: 58px;
+          }
+          .pv-play-icon {
+            width: 20px;
+            height: 20px;
+          }
+          .pv-cover {
+            gap: 10px;
+          }
+          .pv-cover-label {
+            font-size: 0.6rem;
+            padding: 4px 10px;
+          }
+          .pv-controls {
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            gap: 4px;
+            padding: 2px 6px;
+          }
+          .pv-time-total {
+            display: none;
+          }
+          .case-btn {
+            height: 40px;
+            padding: 0 14px;
+          }
+        }
+      `}</style>
 
       <section id="projects" className="projects-section">
         <div className="projects-header">
           <div className="section-label">WORK</div>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)', fontWeight: 800, lineHeight: 1.05, color: '#ffffff' }}>
-            Projects That Shipped
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.55)', maxWidth: '620px', fontSize: '1.1rem', marginTop: '28px' }}>
-            Real products. Real users. Real impact.
+          <h2 className="projects-title">Projects That Shipped</h2>
+          <p className="projects-intro">
+            AI platforms, retrieval systems and agentic workflows, shown working. Every walkthrough below is a
+            recording of the real application.
           </p>
+          <ul className="projects-toc" aria-label="Projects">
+            {showcaseProjects.map((p, i) => (
+              <li key={p.id}>
+                <a href={`#project-${p.id}`}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="projects-wrapper">
-          {projectsData.map((project) => (
-            <ProjectScene key={project.num} project={project} />
+          {showcaseProjects.map((project, i) => (
+            <CaseStudy key={project.id} project={project} index={i} />
           ))}
         </div>
+
+        <div className="more-work">
+          <div className="section-label">MORE WORK</div>
+          <div className="more-grid">
+            {moreWork.map((w) => (
+              <div key={w.title} className="more-card">
+                <span className="more-type">{w.type}</span>
+                <h4 className="more-title">{w.title}</h4>
+                <p className="more-desc">{w.desc}</p>
+                {w.links.length > 0 && (
+                  <div className="more-links">
+                    {w.links.map((l) => (
+                      <a key={l.label} href={l.href} target={l.target} rel={l.rel} className="project-link">
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-    </>
+    </MotionConfig>
   )
 }

@@ -5,42 +5,35 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 
 const skillsData = [
   {
-    icon: '⛓',
-    title: 'Blockchain',
-    color: '#63c5ff',
-    items: ['Solidity / Vyper', 'Rust', 'EVM Architecture', 'DeFi Protocol Design', 'zk-SNARKs', 'Hardhat / Foundry', 'OpenZeppelin', 'Chainlink Oracles', 'The Graph', 'Layer 2 / Rollups', 'Wagmi / ethers.js'],
+    icon: '🧠',
+    title: 'AI Engineering',
+    color: '#ff66aa',
+    items: ['OpenAI', 'Claude', 'Gemini', 'Llama / Mistral', 'LangGraph', 'LangChain', 'RAG', 'Hybrid Search (BM25 + Vector)', 'AI Agents', 'Function Calling', 'Structured Outputs', 'Retrieval Evaluation'],
   },
   {
     icon: '⚙',
-    title: 'Backend',
+    title: 'Backend & Architecture',
     color: '#00ffa3',
-    items: ['Node.js / TypeScript', 'Rust', 'GraphQL / REST / gRPC', 'PostgreSQL / MySQL', 'Redis', 'Kafka', 'Microservices', 'Event-Driven Design', 'Python / FastAPI'],
+    items: ['Python / FastAPI', 'Node.js / NestJS', 'TypeScript', 'REST / GraphQL / gRPC', 'WebSockets', 'Microservices', 'Event-Driven Architecture', 'Async Workflows / Celery', 'Distributed Systems'],
+  },
+  {
+    icon: '◆',
+    title: 'Data & Infrastructure',
+    color: '#63c5ff',
+    items: ['PostgreSQL', 'pgvector', 'MongoDB', 'Redis', 'Elasticsearch', 'Data Modeling', 'AWS', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD / GitHub Actions'],
+  },
+  {
+    icon: '⛨',
+    title: 'Security & Production Ops',
+    color: '#b366ff',
+    items: ['Multi-Tenant Architecture', 'RBAC', 'JWT / MFA', 'Audit Logging', 'OpenTelemetry', 'Monitoring', 'Production Reliability', 'Linux'],
   },
   {
     icon: '◈',
     title: 'Frontend',
     color: '#ffb347',
-    items: ['React / Next.js', 'TypeScript', 'Tailwind CSS', 'Web3 / Wagmi', 'Framer Motion', 'Performance Optimization', 'Figma to Code', 'PWA / Mobile-first'],
+    items: ['React / Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Dashboards & Internal Tools'],
   },
-  {
-    icon: '☁',
-    title: 'DevOps',
-    color: '#b366ff',
-    items: ['AWS / GCP', 'Kubernetes', 'Docker', 'GitHub Actions / CI/CD', 'Prometheus / Grafana', 'IPFS', 'Nginx / Cloudflare', 'Observability & Monitoring'],
-  },
-  {
-    icon: '🧠',
-    title: 'AI / Applied Intelligence',
-    color: '#ff66aa',
-    items: [
-      'OpenAI API Integration',
-      'LLM-based System Design',
-      'AI powered Code Analysis',
-      'Smart Contract Vulnerability Detection',
-      'Intent based Execution Systems',
-      'Pattern Recognition',
-    ],
-  }
 ]
 
 export function Skills() {
@@ -150,7 +143,7 @@ export function Skills() {
               The Full Stack
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.5)', maxWidth: '600px', lineHeight: 1.8, marginBottom: '80px', fontSize: '1.05rem' }}>
-              Breadth to architect, depth to implement. I own every layer from smart contract to the edge CDN.
+              Breadth to architect, depth to implement. I own every layer from the model call to the infrastructure it runs on.
             </p>
           </motion.div>
 

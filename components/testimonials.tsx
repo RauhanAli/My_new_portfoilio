@@ -17,7 +17,7 @@ const testimonialsData = [
   },
 ]
 
-const clients = ['MRHB Network', 'Analog Mutations', 'ChainPay', 'Pixpel', 'DAOforge', 'ZKVault', 'ProvenanceChain']
+const clients = ['Pixpel', 'Reon Energy', 'Qlu.ai', 'Analog Mutations', 'MRHB Network', 'BrandH2O', 'Visech Technologies']
 
 export function Testimonials() {
   const containerRef = useRef<HTMLDivElement>(null)

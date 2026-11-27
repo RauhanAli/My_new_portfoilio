@@ -5,51 +5,71 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 
 const experienceData = [
   {
-    period: '2024 — PRESENT',
-    role: 'Senior Fullstack Engineer',
+    period: 'NOV 2024 — PRESENT',
+    role: 'Senior Full Stack AI Engineer',
     company: 'Pixpel.io',
-    location: 'Dubai / Web3 & FinTech Systems',
+    location: 'Dubai',
     achievements: [
-      'Designed and developed full-stack decentralized applications using Next.js, Node.js, and TypeScript, covering frontend interfaces, backend APIs, and off-chain services.',
-      'Built scalable backend systems including REST APIs, event-driven workflows, and microservices architecture to support production-grade Web3 applications.',
-      'Developed off-chain indexing and aggregation layers to optimize data access and reduce on-chain computation load across multi-chain workflows.',
-      'Designed and implemented internal admin and operations dashboards with RBAC, MFA (JWT-based auth), and audit logging for secure system monitoring and operational control.',
-      'Contributed to system architecture decisions across frontend, backend, and blockchain integrations, focusing on scalability, reliability, and maintainability.',
+      'Lead development of production AI features and backend services, translating business requirements into technical designs and reliable application systems.',
+      'Built Noah AI, a Claude-powered conversational assistant on Node.js and AWS, using function calling and structured outputs for medical appointment interactions and automated workflows.',
+      'Designed and integrated LLM-powered services with OpenAI and Claude, using structured outputs and tool calling for application-level automation.',
+      'Architected asynchronous backend workflows, background processing, REST APIs and event-driven integrations.',
+      'Built an operations dashboard with RBAC, JWT authentication, MFA, audit logging and real-time monitoring.',
+      'Own AWS deployments, Docker environments, CI/CD and infrastructure-as-code, and contribute to architecture decisions and technical reviews.',
     ],
   },
   {
-    period: '2023 — 2024',
-    role: 'Fullstack Blockchain Engineer',
+    period: 'FEB 2026 — AUG 2026',
+    role: 'Senior AI Engineer (Contract)',
+    company: 'Reon Energy',
+    location: 'Karachi',
+    achievements: [
+      'Architected and built an enterprise Automation Hub with configurable scheduling, business rules and action execution across enterprise systems.',
+      'Improved an AI-driven analytics platform by identifying architectural gaps, optimizing prompts and reasoning workflows, and recommending production-ready engineering practices.',
+    ],
+  },
+  {
+    period: 'JAN 2023 — OCT 2024',
+    role: 'AI Engineer',
+    company: 'Qlu.ai',
+    location: 'Silicon Valley-based AI startup, Karachi',
+    achievements: [
+      'Built the L3 Company Search platform: large-scale crawling, document processing and chunking feeding a hybrid BM25 + dense vector retrieval architecture.',
+      'Evaluated retrieval with precision and recall, improving quality from roughly 80% toward 95%+ on sample datasets.',
+      'Built a multi-agent Reasoning Search system that finds and validates relevant companies and executives, cutting research time from weeks to minutes.',
+      'Built a Market Map Agent that pulls company and executive data from PostgreSQL, Elasticsearch and the web to generate structured market maps.',
+      'Built reusable in-house agentic components with custom orchestration, logging and monitoring.',
+      'Owned production deployments on GCP and worked on accuracy, latency and operating cost.',
+    ],
+  },
+  {
+    period: 'MAR 2022 — DEC 2022',
+    role: 'Full Stack AI Engineer',
     company: 'Analog Mutations',
-    location: 'Karachi / Systems & Web3 Infrastructure',
+    location: 'United Kingdom',
     achievements: [
-      'Built backend systems and smart contract integrations for multi-protocol DeFi applications using Solidity, Rust, and Node.js.',
-      'Designed scalable database architectures for real-time and historical blockchain data processing and analytics.',
-      'Developed event-driven backend pipelines for data ingestion, batching, and cross-system synchronization.',
-      'Worked on AI-adjacent systems including experimental AI-assisted smart contract analysis and intent-based execution flows.',
-      'Contributed to distributed system design across backend services and on-chain/off-chain coordination layers.',
+      'Architected backend infrastructure and REST APIs for a finance aggregation platform, covering transaction processing, integrations and real-time workflows.',
+      'Integrated OpenAI, Claude, Gemini and Llama into application workflows, including generative AI and text-to-speech for multimodal interactions.',
+      'Built AI services for Ponder, integrating Llama 3 and Mistral for contextual routing, yield optimization and decision support, plus a RAG chatbot for contextual market insights.',
+      'Contributed to distributed AI compute orchestration: task scheduling, validation, distributed execution and result aggregation.',
     ],
   },
   {
-    period: '2022 — 2023',
-    role: 'Fullstack Developer',
+    period: 'OCT 2021 — FEB 2022',
+    role: 'Full Stack Developer',
     company: 'BrandH2O',
-    location: 'Karachi / Web Applications & Web3',
+    location: 'Karachi',
     achievements: [
-      'Built full-stack NFT marketplace using React, Node.js, Solidity, and Ethers.js.',
-      'Implemented wallet authentication and smart contract interaction layer for NFT minting and trading workflows.',
-      'Developed backend APIs and state management systems for marketplace operations and transactional flows.',
+      'Built React and Node.js applications, REST APIs, database integrations, user management and transactional workflows.',
     ],
   },
   {
-    period: '2022',
+    period: 'JUL 2021 — SEP 2021',
     role: 'Blockchain Engineer',
     company: 'Visech Technologies',
-    location: 'Karachi / Web3 Applications',
+    location: 'Karachi',
     achievements: [
-      'Developed NFT marketplace supporting minting, listing, and resale with on-chain ownership verification.',
-      'Built backend infrastructure for NFT launchpad systems including project onboarding and token deployment workflows.',
-      'Designed transactional backend systems connecting blockchain events with off-chain application state.',
+      'Built an NFT marketplace with minting, listing, resale and on-chain ownership verification, connecting contracts with off-chain application data.',
     ],
   },
 ]
@@ -199,10 +219,10 @@ export function Experience() {
           >
             <div className="section-label">EXPERIENCE</div>
             <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.1, marginBottom: '16px', color: '#ffffff' }}>
-              4+ Years. Real Stakes.
+              5+ Years. Real Production.
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.5)', maxWidth: '600px', lineHeight: 1.8, fontSize: '1.05rem', marginTop: '24px' }}>
-              Every role was chosen to learn something new. Every project moved the needle.
+              From full stack web apps to AI platforms: each role added a layer, and every system shipped to real users.
             </p>
           </motion.div>
 

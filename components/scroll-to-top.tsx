@@ -24,7 +24,7 @@ export function ScrollToTop() {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: "'Space Mono', monospace",
         fontSize: '1rem', fontWeight: 700,
-        cursor: 'none',
+        cursor: 'pointer',
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'scale(1)' : 'scale(0)',
         transition: 'opacity 0.3s, transform 0.3s, background 0.2s',
